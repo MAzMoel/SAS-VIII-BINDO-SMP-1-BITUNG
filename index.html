@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAS Bahasa Indonesia Kelas VIII — SMP Negeri 1 Bitung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f3f6f8; --bg-accent:#e6eff2; --sf:#fff; --tx:#0f1f28; --mu:#556975;
+    --pr:#0f766e; --pr-2:#115e59; --pr-soft:#ccfbf1; --pt:#fff; --bd:#d5e0e6;
+    --ac:#d97706; --hl:#fef3c7; --hl-tx:#78350f; --ok:#15803d; --ok-soft:#dcfce7;
+    --er:#be123c; --er-soft:#ffe4e6; --wa:#b45309;
+    --sh:0 10px 30px -10px rgba(15,31,40,.12); --r:18px; --fscale:1;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#0b141a; --bg-accent:#101e26; --sf:#13212a; --tx:#e6f0f5; --mu:#8ea5b2;
+      --pr:#14b8a6; --pr-2:#0d9488; --pr-soft:rgba(20,184,166,.16); --pt:#06211e; --bd:#243844;
+      --ac:#fbbf24; --hl:rgba(251,191,36,.18); --hl-tx:#fde68a; --ok:#4ade80; --ok-soft:rgba(74,222,128,.14);
+      --er:#fb7185; --er-soft:rgba(251,113,133,.15); --wa:#fbbf24; --sh:0 12px 32px -12px rgba(0,0,0,.55);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#0b141a; --bg-accent:#101e26; --sf:#13212a; --tx:#e6f0f5; --mu:#8ea5b2;
+    --pr:#14b8a6; --pr-2:#0d9488; --pr-soft:rgba(20,184,166,.16); --pt:#06211e; --bd:#243844;
+    --ac:#fbbf24; --hl:rgba(251,191,36,.18); --hl-tx:#fde68a; --ok:#4ade80; --ok-soft:rgba(74,222,128,.14);
+    --er:#fb7185; --er-soft:rgba(251,113,133,.15); --wa:#fbbf24; --sh:0 12px 32px -12px rgba(0,0,0,.55);
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; }
+  body {
+    background:var(--bg);
+    background-image:radial-gradient(circle at 12% 10%,var(--bg-accent) 0%,transparent 45%),radial-gradient(circle at 88% 90%,var(--bg-accent) 0%,transparent 40%);
+    background-attachment:fixed; color:var(--tx);
+    font:16px/1.65 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+    user-select:none; -webkit-user-select:none; min-height:100vh;
+  }
+  h1,h2,h3,.big,#tm { font-family:'Space Grotesk','Plus Jakarta Sans',system-ui,sans-serif; letter-spacing:-.025em; }
+  textarea,input,select { user-select:text; -webkit-user-select:text; }
+  .w { max-width:860px; margin:0 auto; padding:18px 16px 48px; }
+  .c { background:var(--sf); border:1px solid var(--bd); border-radius:var(--r); padding:24px; margin-bottom:18px; box-shadow:var(--sh); }
+  h1 { font-size:clamp(24px,4vw,32px); line-height:1.15; margin:0 0 8px; font-weight:700; }
+  h2 { font-size:20px; margin:0 0 10px; font-weight:700; }
+  .mu { color:var(--mu); font-size:14px; }
+  label.fld { display:block; font-weight:600; font-size:13.5px; color:var(--mu); margin-bottom:14px; }
+  input,select,textarea {
+    width:100%; font:inherit; font-size:15.5px; font-weight:500; padding:12px 14px;
+    border:1.5px solid var(--bd); border-radius:12px; background:var(--bg); color:var(--tx); margin-top:6px;
+    transition:border-color .15s,box-shadow .15s,background .15s;
+  }
+  input:focus,select:focus,textarea:focus { outline:none; border-color:var(--pr); background:var(--sf); box-shadow:0 0 0 3px var(--pr-soft); }
+  button {
+    font:inherit; font-weight:700; font-size:14.5px; cursor:pointer; border:0; border-radius:12px; padding:12px 20px;
+    background:var(--pr); color:var(--pt); transition:transform .12s,background .15s,opacity .15s;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  }
+  button:hover:not(:disabled) { background:var(--pr-2); }
+  button:active:not(:disabled) { transform:scale(.97); }
+  button:focus-visible { outline:3px solid var(--ac); outline-offset:2px; }
+  button:disabled { opacity:.42; cursor:not-allowed; }
+  button.g { background:transparent; color:var(--tx); border:1.5px solid var(--bd); }
+  button.g:hover:not(:disabled) { background:var(--bg); border-color:var(--mu); }
+  button.d { background:var(--er); color:#fff; }
+  button.d:hover:not(:disabled) { filter:brightness(.92); }
+  button.sm { padding:7px 12px; font-size:12.5px; border-radius:10px; }
+
+  .lg { min-height:100vh; display:grid; grid-template-columns:1fr; max-width:1120px; margin:0 auto; padding:16px; gap:20px; align-items:center; }
+  .hero {
+    background:linear-gradient(145deg,#0f766e 0%,#0d4f4b 60%,#132a33 100%); color:#f8fafc; padding:32px 26px;
+    border-radius:26px; box-shadow:0 22px 45px -18px rgba(15,118,110,.45); position:relative; overflow:hidden;
+  }
+  .hero::after { content:""; position:absolute; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle,rgba(251,191,36,.22),transparent 70%); top:-60px; right:-60px; pointer-events:none; }
+  .chip { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); color:#fef3c7; font-weight:700; font-size:12.5px; padding:5px 13px; border-radius:99px; }
+  .hero h1 { font-size:clamp(30px,5vw,44px); line-height:1.08; margin:16px 0 10px; color:#fff; }
+  .hero-sub { margin:0 0 18px; font-size:15.5px; color:rgba(248,250,252,.88); }
+  .ind-grid { display:grid; grid-template-columns:1fr; gap:10px; margin:18px 0; }
+  .ind-card { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:11px 14px; backdrop-filter:blur(4px); }
+  .ind-card b { display:block; font-size:13.5px; color:#fde68a; }
+  .ind-card span { display:block; font-size:12.5px; color:rgba(255,255,255,.85); margin-top:2px; }
+  .rl { margin:14px 0 0; padding-left:18px; font-size:13.5px; color:rgba(255,255,255,.85); }
+  .rl li { margin:5px 0; }
+  .fm { background:var(--sf); border:1px solid var(--bd); border-radius:26px; padding:28px 24px; box-shadow:var(--sh); }
+  @media (min-width:880px) { .lg { grid-template-columns:1.15fr .95fr; padding:32px 24px; gap:28px; } .hero { padding:42px 36px; } .fm { padding:34px 32px; } }
+
+  .top-wrap { position:sticky; top:env(safe-area-inset-top,0px); z-index:10; background:var(--sf); border-bottom:1px solid var(--bd); box-shadow:0 4px 18px -6px rgba(0,0,0,.08); }
+  .top { max-width:1060px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px; flex-wrap:wrap; }
+  .who-box { display:flex; align-items:center; gap:10px; min-width:0; }
+  .avatar { width:36px; height:36px; border-radius:10px; background:var(--pr); color:var(--pt); display:grid; place-items:center; font-weight:800; font-size:13px; flex:none; }
+  .who-txt b { display:block; font-size:14px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:180px; }
+  .who-txt span { font-size:12px; color:var(--mu); }
+  .top-ctrl { display:flex; align-items:center; gap:8px; margin-left:auto; }
+  #tm { font-size:16px; font-weight:700; background:var(--hl); color:var(--hl-tx); padding:6px 13px; border-radius:10px; border:1px solid rgba(217,119,6,.3); }
+  #tm.warn { background:var(--er); color:#fff; border-color:var(--er); }
+  #vc { background:var(--bg); border:1px solid var(--bd); padding:6px 11px; border-radius:10px; font-size:13px; font-weight:700; }
+  .pbar { height:3px; background:var(--bd); width:100%; }
+  .pbar > i { display:block; height:100%; background:var(--pr); transition:width .25s ease; }
+
+  .exam-grid { max-width:1060px; margin:0 auto; padding:18px 16px 48px; display:grid; grid-template-columns:1fr; gap:18px; align-items:start; }
+  @media (min-width:900px) { .exam-grid { grid-template-columns:1fr 290px; } .side-sticky { position:sticky; top:82px; } }
+
+  .qhead { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding-bottom:14px; border-bottom:1px solid var(--bd); margin-bottom:16px; }
+  .tag { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; padding:4px 11px; border-radius:99px; background:var(--pr-soft); color:var(--pr); }
+  .qbody { font-size:calc(16.5px * var(--fscale)); line-height:1.75; }
+
+  .o {
+    display:flex; align-items:flex-start; gap:12px; padding:13px 15px; border:1.5px solid var(--bd); border-radius:14px; margin:10px 0;
+    cursor:pointer; position:relative; counter-increment:opt; background:var(--sf); font-size:calc(15.5px * var(--fscale));
+    transition:border-color .14s,background .14s,transform .1s;
+  }
+  #qa { counter-reset:opt; }
+  .o:hover { border-color:var(--pr); background:var(--bg); }
+  .o::before {
+    content:counter(opt,upper-alpha); flex:none; width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    font-weight:800; font-size:13.5px; background:var(--bg); color:var(--pr); border:1.5px solid var(--bd); margin-top:1px;
+  }
+  .o.pk::before { content:"☐"; font-size:15px; }
+  .o.b::before { content:"●"; font-size:10px; }
+  .o input { position:absolute; opacity:0; width:1px; height:1px; margin:0; }
+  .o:has(input:checked) { background:var(--pr-soft); border-color:var(--pr); color:var(--tx); font-weight:600; }
+  .o:has(input:checked)::before { background:var(--pr); color:var(--pt); border-color:var(--pr); }
+  .o.pk:has(input:checked)::before { content:"✓"; }
+  .o:has(input:focus-visible) { outline:3px solid var(--ac); outline-offset:2px; }
+
+  .nav { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+  @media (max-width:899px) { .nav { grid-template-columns:repeat(auto-fill,minmax(42px,1fr)); } }
+  .nav button { padding:0; height:40px; border-radius:10px; background:var(--bg); color:var(--tx); border:1.5px solid var(--bd); font-size:13.5px; font-weight:700; }
+  .nav .a { background:var(--ok); color:#fff; border-color:var(--ok); }
+  .nav .rg { background:var(--ac); color:#fff; border-color:var(--ac); }
+  .nav .n { box-shadow:0 0 0 2px var(--sf),0 0 0 4.5px var(--pr); }
+  .legend { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; font-size:12px; color:var(--mu); }
+  .legend span { display:inline-flex; align-items:center; gap:5px; }
+  .dot { width:12px; height:12px; border-radius:4px; border:1px solid var(--bd); display:inline-block; }
+  .dot.ok { background:var(--ok); border-color:var(--ok); }
+  .dot.rg { background:var(--ac); border-color:var(--ac); }
+  .dot.nw { box-shadow:0 0 0 2px var(--pr); }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:18px; flex-wrap:wrap; }
+
+  .qt { border-collapse:collapse; margin:12px 0; width:100%; font-size:14.5px; white-space:normal; }
+  .qt td,.qt th { border:1.5px solid var(--bd); padding:8px 12px; text-align:left; }
+  .qt th { background:var(--bg); font-weight:700; }
+
+  .m { position:fixed; inset:0; background:rgba(11,20,26,.82); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:20px; z-index:40; }
+  .m > div { background:var(--sf); border:2px solid var(--er); border-radius:22px; padding:26px; max-width:450px; width:100%; box-shadow:0 24px 60px rgba(0,0,0,.4); }
+
+  .big { font-size:58px; font-weight:700; color:var(--pr); line-height:1; }
+  .ind-bar-wrap { margin-top:16px; display:grid; gap:12px; }
+  .ind-bar-row { background:var(--bg); border:1px solid var(--bd); border-radius:12px; padding:12px 14px; }
+  .ind-bar-head { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:13.5px; font-weight:700; margin-bottom:6px; }
+  .ind-track { height:9px; border-radius:99px; background:var(--bd); overflow:hidden; }
+  .ind-fill { height:100%; border-radius:99px; background:var(--pr); transition:width .5s ease; }
+
+  pre { white-space:pre-wrap; word-break:break-all; background:var(--bg); border:1px solid var(--bd); padding:12px; border-radius:12px; font-size:12px; max-height:130px; overflow:auto; user-select:text; }
+  .pill-btn { padding:6px 10px; font-size:12px; border-radius:9px; background:var(--bg); color:var(--tx); border:1px solid var(--bd); }
+  .pill-btn:hover:not(:disabled) { background:var(--pr-soft); color:var(--pr); }
+  .ctl-grid { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .ctl-grid button { border-radius:99px; padding:11px 20px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 14px; }
+  .tab { padding:7px 14px; font-size:13px; border-radius:99px; background:var(--bg); color:var(--tx); border:1px solid var(--bd); }
+  .tab:hover:not(:disabled) { background:var(--pr-soft); color:var(--pr); }
+  .tab.on { background:var(--pr); color:var(--pt); border-color:var(--pr); }
+  .tab.on:hover:not(:disabled) { background:var(--pr-2); color:var(--pt); }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============================================================================
+   KONFIGURASI SAS (SUMATIF AKHIR SEMESTER) BAHASA INDONESIA KELAS VIII
+   SMP NEGERI 1 BITUNG
+   ============================================================================ */
+const DUR = 90;   // Durasi pengerjaan (menit)
+const MAX = 3;    // Pelanggaran ke-3 otomatis kumpulkan ujian
+const KEY = "sas_bindo8_smpn1bitung_v1";
+const DAFTAR_KELAS = ['8.8', '8.9', '8.10', '8.11'];
+const TOKEN_SIMULASI = "SAS2026"; // Token bawaan saat mode lokal (tanpa server)
+let REV = false;
+const TAMPIL_KUNCI = true;  // true = tampilkan skor & pembahasan di mode lokal
+const SUARA_VOL = 0.6;
+const SUARA = true;
+
+// Kosongkan SHEET_URL ("") untuk mode lokal. Bila diisi, Code.gs di server HARUS memakai kunci & penskoran SAS ini.
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxUFdeOnIQx4DZWJN61cc6LFLrlnSO9SP7h4yAdj4qZJw1pSyn_VYWMicsZ5Hc3vuXl/exec";
+
+const $ = id => document.getElementById(id);
+const L = 'ABCDEFGHIJ';
+
+/* ============================================================================
+   PEDOMAN PENSKORAN (sesuai lembar "B. Pedoman Penskoran")
+   A. Pilihan Ganda (1–10)        : benar 3 poin            → maks 30
+   B. PG Kompleks (11–15)         : 6 / 4 / 2 / 0 (rubrik)  → maks 30
+   C. Benar/Salah (16–25)         : benar 2 poin            → maks 20
+   D. Menjodohkan (26–30)         : benar 4 poin            → maks 20
+   ============================================================================ */
+const MAXP = { pg: 3, pk: 6, bs: 2, mt: 4 };
+const SEK = {
+  pg: { label: "A. Pilihan Ganda", note: "No. 1–10 · @3 poin", max: 30 },
+  pk: { label: "B. PG Kompleks", note: "No. 11–15 · rubrik 6/4/2/0", max: 30 },
+  bs: { label: "C. Benar / Salah", note: "No. 16–25 · @2 poin", max: 20 },
+  mt: { label: "D. Menjodohkan", note: "No. 26–30 · @4 poin", max: 20 }
+};
+const TY = { pg: 'Pilihan Ganda', pk: 'PG Kompleks', bs: 'Benar / Salah', mt: 'Menjodohkan' };
+
+const KOL_B = ["Definisi umum", "Deskripsi bagian", "Simpulan", "Iklan komersial", "Iklan nonkomersial", "Slogan", "Kalimat imperatif", "Kalimat persuasif", "Poster", "Data kuantitatif"];
+const MT = (t, a, sub, e) => ({ y: "mt", sub, t: t + "\n\nPilih pasangan yang tepat dari Kolom B.", o: KOL_B, a, e });
+
+/* ============================================================================
+   BANK SOAL (30 SOAL) — kunci mengikuti file kunci_jawaban_sas_kelas_8_bindo.docx
+   ============================================================================ */
+const Q = [
+  // ---------- A. PILIHAN GANDA (1–10) ----------
+  { y: "pg", sub: "Data objektif dalam laporan observasi",
+    t: "Perhatikan hasil observasi berikut!\n\nPerpustakaan SMP Harapan memiliki 1.240 buku yang terbagi menjadi buku pelajaran, cerita, ensiklopedia, dan referensi. Berdasarkan pencatatan petugas, sebanyak 310 buku dipinjam siswa selama bulan September. Ruang perpustakaan memiliki 24 rak dan 8 meja baca. Kondisi ruangan cukup terang karena memiliki enam jendela besar.\n\nKalimat yang paling kuat digunakan sebagai data objektif dalam laporan tersebut adalah ....",
+    o: ["Perpustakaan SMP Harapan merupakan perpustakaan yang sangat nyaman.", "Ruang perpustakaan terasa menyenangkan bagi semua siswa.", "Perpustakaan memiliki 1.240 buku dan 24 rak.", "Perpustakaan merupakan tempat belajar terbaik di sekolah."],
+    a: 2, e: "Data objektif berupa angka yang dapat dibuktikan: 1.240 buku dan 24 rak." },
+  { y: "pg", sub: "Menyusun simpulan berdasarkan data",
+    t: "Perhatikan data hasil observasi kantin berikut!\n|Jenis makanan|Jumlah terjual|\n|Nasi kuning|45|\n|Roti|30|\n|Mi|25|\n|Buah potong|20|\n\nSeorang siswa menulis simpulan:\n“Nasi kuning merupakan makanan yang paling disukai seluruh siswa karena jumlah penjualannya paling tinggi.”\n\nPerbaikan yang paling tepat terhadap simpulan tersebut adalah ....",
+    o: ["Nasi kuning pasti menjadi makanan favorit seluruh siswa.", "Nasi kuning paling banyak terjual dibandingkan makanan lain yang diamati.", "Semua siswa menyukai nasi kuning karena jumlahnya mencapai 45 porsi.", "Nasi kuning merupakan makanan terbaik dibandingkan makanan lainnya."],
+    a: 0, e: "Sesuai kunci jawaban guru." },
+  { y: "pg", sub: "Pernyataan yang dapat dipertanggungjawabkan dari data",
+    t: "Sebuah kelompok mengamati taman sekolah selama lima hari. Mereka mencatat jumlah pengunjung sebagai berikut:\n|Hari|Jumlah pengunjung|\n|Senin|32|\n|Selasa|28|\n|Rabu|35|\n|Kamis|40|\n|Jumat|25|\n\nBerdasarkan data tersebut, pernyataan yang paling dapat dipertanggungjawabkan adalah ....",
+    o: ["Kamis merupakan hari ketika taman paling ramai berdasarkan hasil pengamatan.", "Kamis adalah hari favorit seluruh siswa untuk mengunjungi taman.", "Siswa pasti lebih menyukai taman daripada perpustakaan.", "Jumat merupakan hari ketika siswa tidak tertarik terhadap lingkungan."],
+    a: 0, e: "Data menunjukkan Kamis memiliki 40 pengunjung, tertinggi dari lima hari yang diamati." },
+  { y: "pg", sub: "Hubungan dua paragraf (deskripsi dan eksposisi)",
+    t: "Perhatikan dua paragraf berikut!\n\nParagraf 1\nTaman sekolah berada di bagian belakang gedung utama. Di dalamnya terdapat 12 pot bunga, tiga pohon mangga, dan sebuah kolam kecil. Jalan setapak berbentuk melingkar menghubungkan bagian depan dan belakang taman.\n\nParagraf 2\nTaman sekolah berfungsi sebagai ruang terbuka yang dapat digunakan siswa untuk beristirahat dan melakukan kegiatan pembelajaran. Keberadaan tanaman juga membantu menciptakan lingkungan sekolah yang lebih hijau.\n\nHubungan kedua paragraf tersebut menunjukkan bahwa ....",
+    o: ["keduanya merupakan paragraf eksposisi", "keduanya merupakan paragraf deskripsi", "paragraf pertama deskripsi, paragraf kedua eksposisi", "paragraf pertama eksposisi, paragraf kedua deskripsi"],
+    a: 1, e: "Sesuai kunci jawaban guru." },
+  { y: "pg", sub: "Struktur LHO",
+    t: "Sebuah LHO mengenai penggunaan sepeda di sekolah memiliki struktur berikut:\n1. Penjelasan mengenai sepeda sebagai alat transportasi dan objek yang diamati.\n2. Data jumlah siswa yang menggunakan sepeda serta kondisi tempat parkir.\n3. Pernyataan mengenai manfaat keberadaan sepeda di lingkungan sekolah.\n\nUrutan struktur LHO yang paling tepat adalah ....",
+    o: ["deskripsi bagian – definisi umum – simpulan", "definisi umum – deskripsi bagian – simpulan", "simpulan – definisi umum – deskripsi bagian", "definisi umum – simpulan – deskripsi bagian"],
+    a: 1, e: "Struktur LHO: definisi umum, deskripsi bagian, lalu simpulan." },
+  { y: "pg", sub: "Daya tarik iklan",
+    t: "Perhatikan iklan berikut!\n\nSEGAR SETIAP HARI!\nMinuman X dibuat dari ekstrak buah pilihan.\nTersedia dalam ukuran 250 ml dan 500 ml.\nNikmati kesegarannya sekarang!\n\nJika sasaran iklan adalah siswa SMP, perubahan yang paling mungkin meningkatkan daya tarik iklan adalah ....",
+    o: ["menambahkan istilah ilmiah yang sulit dipahami siswa", "menghilangkan informasi ukuran kemasan", "menambahkan visual yang dekat dengan aktivitas siswa dan pesan yang singkat", "mengganti seluruh kalimat dengan informasi teknis produk"],
+    a: 2, e: "Iklan untuk siswa SMP lebih menarik bila memakai visual yang dekat dengan aktivitas siswa dan pesan singkat." },
+  { y: "pg", sub: "Slogan yang efektif",
+    t: "Perhatikan dua slogan berikut!\n\nSlogan A:\n“Buang Sampah pada Tempatnya agar Lingkungan Sekolah Tidak Kotor.”\n\nSlogan B:\n“Sekolah Bersih, Belajar Jernih!”\n\nSlogan yang lebih efektif sebagai slogan poster kampanye kebersihan adalah ....",
+    o: ["A, karena memberikan penjelasan lebih panjang", "A, karena menggunakan banyak informasi", "B, karena singkat, mudah diingat, dan memiliki daya persuasif", "B, karena tidak perlu didukung gambar"],
+    a: 2, e: "Slogan yang efektif singkat, mudah diingat, dan persuasif." },
+  { y: "pg", sub: "Jenis iklan pada poster kampanye",
+    t: "Sebuah poster kampanye sekolah memuat informasi:\n\nGERAKAN 15 MENIT BERSIH-BERSIH\nJumat, 20 November\nPukul 07.00–07.15\nLapangan sekolah\n“Mulai dari Kita!”\n\nPoster tersebut paling tepat dikategorikan sebagai ....",
+    o: ["iklan komersial karena mengajak siswa melakukan sesuatu", "iklan layanan masyarakat karena menyampaikan ajakan untuk kepentingan bersama", "iklan komersial karena memiliki slogan", "iklan produk karena mencantumkan waktu dan tempat"],
+    a: 1, e: "Poster mengajak untuk kepentingan bersama, bukan menjual produk, sehingga termasuk iklan layanan masyarakat." },
+  { y: "pg", sub: "Efektivitas poster berdasarkan data",
+    t: "Perhatikan data hasil pengamatan terhadap dua poster kampanye.\n|Poster|Siswa yang berhenti membaca|Siswa yang dapat menyebutkan pesan|\n|A|80|56|\n|B|100|60|\n\nJika efektivitas sederhana dihitung berdasarkan:\njumlah siswa yang memahami pesan ÷ jumlah siswa yang berhenti membaca × 100%\n\nposter yang memiliki efektivitas lebih tinggi adalah ....",
+    o: ["Poster A, karena persentasenya 70%", "Poster A, karena jumlah pembacanya lebih sedikit", "Poster B, karena persentasenya 60%", "Poster B, karena jumlah siswa yang memahami pesan lebih banyak"],
+    a: 0, e: "Poster A: 56 ÷ 80 × 100% = 70%. Poster B: 60 ÷ 100 × 100% = 60%. Jadi Poster A lebih efektif." },
+  { y: "pg", sub: "Keunggulan iklan layanan masyarakat",
+    t: "Sebuah iklan layanan masyarakat berbunyi:\n\n“Satu botol plastik mungkin kecil, tetapi jika 500 siswa membuang satu botol setiap hari, sekolah akan menghasilkan 500 botol sampah per hari. Bawa botol minummu sendiri!”\n\nKeunggulan utama iklan tersebut adalah ....",
+    o: ["menggunakan data untuk memperkuat ajakan", "menggunakan bahasa yang sangat panjang", "hanya menyampaikan perintah tanpa alasan", "berfokus pada keuntungan penjualan produk"],
+    a: 0, e: "Iklan memakai data (500 siswa, 500 botol per hari) untuk memperkuat ajakannya." },
+
+  // ---------- B. PG KOMPLEKS (11–15) ----------
+  { y: "pk", sub: "Menafsirkan data kuantitatif",
+    t: "Perhatikan data hasil observasi berikut!\n\nDalam satu minggu, siswa kelas VIII menggunakan perpustakaan sebanyak 240 kali. Sebanyak 96 kunjungan terjadi pada hari Senin dan Selasa. Sisanya terjadi pada Rabu sampai Jumat.\n\nPernyataan yang benar berdasarkan data tersebut adalah ....",
+    o: ["Jumlah kunjungan pada Rabu–Jumat adalah 144 kali.", "Kunjungan Senin dan Selasa mencapai 40% dari seluruh kunjungan.", "Lebih dari separuh kunjungan terjadi pada Senin dan Selasa.", "Data tersebut dapat digunakan sebagai bagian dari LHO karena berbentuk data kuantitatif."],
+    a: [0, 3], e: "Sesuai kunci jawaban guru: A dan D. Kunjungan Rabu–Jumat = 240 − 96 = 144 kali." },
+  { y: "pk", sub: "Fakta dan opini dalam LHO",
+    t: "Perhatikan kutipan berikut!\n\n“Lapangan sekolah memiliki luas sekitar 600 m². Setiap pagi, lapangan digunakan untuk olahraga. Menurut sebagian siswa, lapangan tersebut merupakan tempat paling menyenangkan di sekolah.”\n\nPernyataan yang tepat adalah ....",
+    o: ["“600 m²” merupakan data kuantitatif.", "“Setiap pagi, lapangan digunakan untuk olahraga” dapat menjadi informasi faktual jika hasil pengamatan mendukungnya.", "“Tempat paling menyenangkan” merupakan fakta objektif.", "Pernyataan terakhir mengandung penilaian/opini."],
+    a: [0, 1, 3], e: "“600 m²” adalah angka (kuantitatif), kegiatan pagi dapat faktual bila didukung pengamatan, sedangkan “paling menyenangkan” adalah penilaian/opini." },
+  { y: "pk", sub: "Unsur iklan komersial yang efektif",
+    t: "Sebuah kelompok akan membuat iklan komersial untuk makanan ringan yang ditujukan kepada siswa SMP. Unsur yang perlu dipertimbangkan agar iklan efektif adalah ....",
+    o: ["keunggulan produk", "sasaran konsumen", "informasi yang relevan bagi calon konsumen", "penggunaan sebanyak mungkin kata agar terlihat meyakinkan"],
+    a: [0, 1, 2], e: "Iklan efektif mempertimbangkan keunggulan produk, sasaran konsumen, dan informasi relevan. Banyaknya kata bukan ukuran efektivitas." },
+  { y: "pk", sub: "Kalimat persuasif dan informatif",
+    t: "Perhatikan tiga kalimat berikut!\n1. “Ayo, kurangi penggunaan plastik sekali pakai!”\n2. “Bawa tumbler-mu dan nikmati kebiasaan hidup yang lebih ramah lingkungan.”\n3. “Produk ini tersedia dalam tiga ukuran.”\n\nPernyataan yang tepat adalah ....",
+    o: ["Kalimat 1 bersifat persuasif.", "Kalimat 2 memiliki unsur ajakan.", "Kalimat 3 dapat digunakan untuk memberikan informasi produk.", "Ketiga kalimat tersebut memiliki fungsi yang sama."],
+    a: [0, 1, 2, 3], e: "Sesuai kunci jawaban guru: A, B, C, dan D." },
+  { y: "pk", sub: "Persentase respons poster kampanye",
+    t: "Sebuah poster kampanye “Sekolah Bebas Sampah” memperoleh data berikut setelah dipasang selama tiga hari.\n|Hari|Siswa melihat poster|Siswa mengikuti ajakan|\n|Senin|100|40|\n|Selasa|120|60|\n|Rabu|150|90|\n\nBerdasarkan data tersebut, pernyataan yang benar adalah ....",
+    o: ["Persentase respons pada Senin adalah 40%.", "Persentase respons pada Selasa adalah 50%.", "Persentase respons pada Rabu adalah 60%.", "Data menunjukkan jumlah siswa yang mengikuti ajakan meningkat setiap hari."],
+    a: [0, 1, 2, 3], e: "Senin 40÷100 = 40%; Selasa 60÷120 = 50%; Rabu 90÷150 = 60%; jumlah yang mengikuti ajakan naik 40 → 60 → 90." },
+
+  // ---------- C. BENAR / SALAH (16–25) ----------
+  { y: "bs", sub: "Objektivitas LHO",
+    t: "LHO harus didukung fakta dan data hasil pengamatan agar informasi yang disampaikan bersifat objektif.",
+    o: null, a: true, e: "BENAR. LHO harus berdasarkan fakta dan data pengamatan agar objektif." },
+  { y: "bs", sub: "Menarik simpulan dari data",
+    t: "Jika jumlah pengunjung perpustakaan pada Senin 35 siswa dan Selasa 42 siswa, dapat disimpulkan bahwa seluruh siswa lebih menyukai perpustakaan pada hari Selasa.",
+    o: null, a: true, e: "Sesuai kunci jawaban guru: BENAR." },
+  { y: "bs", sub: "Paragraf deskripsi dalam LHO",
+    t: "Paragraf yang menjelaskan bentuk, jumlah, lokasi, dan kondisi objek berdasarkan hasil pengamatan dapat berfungsi sebagai paragraf deskripsi dalam LHO.",
+    o: null, a: true, e: "BENAR. Paragraf semacam itu merupakan paragraf deskripsi dalam LHO." },
+  { y: "bs", sub: "Fakta dan opini",
+    t: "Kalimat “Taman sekolah adalah tempat paling indah di kota ini” dapat langsung digunakan sebagai fakta dalam LHO tanpa memerlukan data pendukung.",
+    o: null, a: false, e: "SALAH. Kalimat tersebut bersifat penilaian (opini) sehingga memerlukan data pendukung." },
+  { y: "bs", sub: "Struktur LHO",
+    t: "Struktur LHO dalam modul terdiri atas definisi umum, deskripsi bagian, dan simpulan.",
+    o: null, a: true, e: "BENAR. Struktur LHO: definisi umum, deskripsi bagian, simpulan." },
+  { y: "bs", sub: "Iklan layanan masyarakat",
+    t: "Iklan layanan masyarakat dapat digunakan untuk menyampaikan pesan kesehatan, lingkungan, atau sosial dan tidak berorientasi utama pada keuntungan penjualan.",
+    o: null, a: true, e: "BENAR. Iklan layanan masyarakat bertujuan untuk kepentingan bersama, bukan keuntungan penjualan." },
+  { y: "bs", sub: "Ciri slogan efektif",
+    t: "Slogan yang efektif sebaiknya singkat, padat, persuasif, dan mudah diingat.",
+    o: null, a: true, e: "BENAR. Itulah ciri slogan yang efektif." },
+  { y: "bs", sub: "Panjang slogan",
+    t: "Semakin banyak kata yang digunakan dalam slogan, semakin efektif slogan tersebut karena memberikan informasi yang lebih lengkap.",
+    o: null, a: false, e: "SALAH. Slogan yang efektif justru singkat dan mudah diingat." },
+  { y: "bs", sub: "Kalimat persuasif",
+    t: "Kalimat “Ayo, hemat listrik mulai sekarang!” dapat dikategorikan sebagai kalimat persuasif karena mengandung ajakan.",
+    o: null, a: true, e: "BENAR. Kalimat tersebut mengandung ajakan sehingga bersifat persuasif." },
+  { y: "bs", sub: "Efektivitas poster",
+    t: "Jika poster memiliki gambar yang menarik tetapi tidak mencantumkan pesan utama dengan jelas, poster tersebut tetap dapat dianggap efektif karena unsur visual lebih penting daripada pesan.",
+    o: null, a: false, e: "SALAH. Poster harus menyampaikan pesan utama dengan jelas; visual tidak menggantikan pesan." },
+
+  // ---------- D. MENJODOHKAN (26–30) ----------
+  MT("Bagian LHO yang memberikan pengenalan atau definisi mengenai objek yang diamati.", 0, "Bagian LHO", "Bagian LHO yang berisi pengenalan/definisi objek adalah definisi umum."),
+  MT("Informasi berupa angka yang diperoleh dari hasil pengamatan, misalnya “75 siswa mengunjungi perpustakaan”.", 1, "Jenis informasi hasil pengamatan", "Sesuai kunci jawaban guru: B. Deskripsi bagian."),
+  MT("Pesan singkat yang dibuat agar mudah diingat dan dapat memperkuat identitas atau ajakan suatu kampanye.", 5, "Slogan", "Pesan singkat yang mudah diingat dan memperkuat ajakan kampanye adalah slogan."),
+  MT("Media visual yang menggabungkan teks dan gambar untuk menyampaikan pesan kepada khalayak secara singkat dan menarik.", 8, "Poster", "Media visual yang menggabungkan teks dan gambar adalah poster."),
+  MT("Jenis iklan yang bertujuan mengajak masyarakat melakukan sesuatu yang bermanfaat bagi kepentingan bersama, seperti menjaga kebersihan atau kesehatan.", 4, "Jenis iklan", "Iklan untuk kepentingan bersama adalah iklan nonkomersial.")
+];
+
+const NO = Q.length;
+const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let S = null;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const app = $('app');
+let timer, last = 0, devo = false, locked = false;
+const IS_MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || matchMedia('(pointer:coarse)').matches;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ============================================================================
+   TEMA & SKALA HURUF
+   ============================================================================ */
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const next = dark ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem(KEY + '_theme', next); } catch (e) {}
+}
+(function initTheme() {
+  try { const t = localStorage.getItem(KEY + '_theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+})();
+function setFontScale(delta) {
+  const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fscale')) || 1;
+  document.documentElement.style.setProperty('--fscale', Math.min(1.25, Math.max(0.88, +(cur + delta).toFixed(2))));
+}
+
+/* ============================================================================
+   HALAMAN LOGIN
+   ============================================================================ */
+function login(msg) {
+  const modeNote = SHEET_URL
+    ? 'Terhubung ke Server Ujian (Google Apps Script).'
+    : `Mode Simulasi Mandiri Aktif • Gunakan Token: <b>${TOKEN_SIMULASI}</b>`;
+  app.innerHTML = `
+  <div class="lg">
+    <section class="hero">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="chip">SMP Negeri 1 Bitung · TP 2026/2027</span>
+        <button type="button" class="pill-btn" onclick="toggleTheme()" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">☀/🌙 Tema</button>
+      </div>
+      <h1>SAS Bahasa Indonesia<br>Kelas VIII</h1>
+      <p class="hero-sub">Sumatif Akhir Semester · ${NO} soal · ${DUR} menit · Skor maksimal 100</p>
+      <div class="ind-grid">
+        ${['pg', 'pk', 'bs', 'mt'].map(k => `<div class="ind-card"><b>${SEK[k].label} (${SEK[k].max} poin)</b><span>${SEK[k].note}</span></div>`).join('')}
+      </div>
+      <ul class="rl">
+        <li>Ujian berjalan dalam mode layar penuh (Fullscreen).</li>
+        <li>Pindah tab, keluar layar penuh, salin/tempel, dan muat ulang halaman dicatat sebagai pelanggaran.</li>
+        <li>Pelanggaran ke-${MAX} otomatis mengumpulkan ujian dan menyimpan laporan.</li>
+      </ul>
+    </section>
+    <section class="fm">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+        <h2 style="margin:0">Masuk SAS</h2>
+        <span class="tag">${SHEET_URL ? 'Online' : 'Simulasi Lokal'}</span>
+      </div>
+      <p class="mu" style="margin:0 0 18px">${modeNote}</p>
+      ${msg ? `<div style="background:var(--er-soft);color:var(--er);border:1px solid var(--er);padding:10px 13px;border-radius:12px;font-weight:600;font-size:13.5px;margin-bottom:14px">${msg}</div>` : ''}
+      <label class="fld">Nama lengkap peserta didik
+        <input id="nm" placeholder="Ketik nama lengkap…" autocomplete="off">
+      </label>
+      <label class="fld">Kelas
+        <select id="kl">
+          <option value="">— Pilih Kelas —</option>
+          ${DAFTAR_KELAS.map(k => `<option value="${k}">Kelas ${k}</option>`).join('')}
+        </select>
+      </label>
+      <label class="fld">Token ujian ${SHEET_URL ? '(dari guru)' : `(ketik: ${TOKEN_SIMULASI})`}
+        <input id="tk" value="${SHEET_URL ? '' : TOKEN_SIMULASI}" placeholder="Masukkan token…" autocomplete="off" style="text-transform:uppercase;font-weight:700;letter-spacing:1px">
+      </label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+        <button onclick="begin()" style="flex:1;min-width:160px">Mulai SAS →</button>
+        <button class="g" onclick="teacher()">Mode Guru</button>
+      </div>
+    </section>
+  </div>`;
+}
+
+async function begin() {
+  const nm = $('nm').value.trim(), kl = $('kl').value.trim(), tk = $('tk').value.trim().toUpperCase();
+  if (!nm || !kl || !tk) return login('Nama lengkap, kelas, dan token wajib diisi.');
+  if (!DAFTAR_KELAS.includes(kl)) return login('Pilih kelas yang valid.');
+  const keluar = () => { try { document.fullscreenElement && document.exitFullscreen(); } catch (e) {} };
+  audioInit(); fs();
+
+  let sessionId = 'SAS-' + Date.now().toString(36).toUpperCase();
+  let sessionSig = 'LOCAL';
+
+  if (SHEET_URL) {
+    let j;
+    try { j = await GET({ a: 'start', tk, n: nm, k: kl }); }
+    catch (e) { keluar(); return login('Tidak dapat terhubung ke server. Periksa internet lalu coba lagi.'); }
+    if (!j.ok) {
+      keluar();
+      return login(
+        j.err === 'token' ? 'Token ujian salah.' :
+        j.err === 'closed' ? 'Ujian belum dibuka atau sudah ditutup oleh guru.' :
+        j.err === 'dup' ? 'Kamu sudah mengerjakan ujian ini. Hubungi guru jika perlu mengulang.' :
+        'Gagal memulai ujian. Periksa nama dan kelas.'
+      );
+    }
+    sessionId = j.id; sessionSig = j.sig;
+  } else {
+    if (!cfgOf(getLocalCtl(), kl).open) { keluar(); return login('Ujian belum dibuka atau sudah ditutup oleh guru.'); }
+    if (tk !== TOKEN_SIMULASI) { keluar(); return login(`Token salah. Gunakan token <b>${TOKEN_SIMULASI}</b>.`); }
+  }
+
+  // Urutan soal & opsi tetap (nomor dan huruf sama dengan naskah soal)
+  const order = Q.map((_, i) => i);
+  const perm = Q.map(q => q.o ? q.o.map((_, i) => i) : null);
+  S = { nm, kl, order, perm, ans: {}, ragu: {}, viol: [], i: 0, start: Date.now(), done: false, id: sessionId, sig: sessionSig };
+  save();
+  audioInit(); fs(); run();
+}
+
+/* ============================================================================
+   AUDIO BIP PELANGGARAN
+   ============================================================================ */
+let AC = null, pendBip = 0;
+function audioInit() {
+  if (!SUARA) return;
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    if (!AC || AC.state === 'closed') {
+      AC = new (window.AudioContext || window.webkitAudioContext)();
+      AC.onstatechange = () => { if (AC.state !== 'running' && !document.hidden) AC.resume().catch(() => {}); };
+    }
+    if (AC.state !== 'running') {
+      AC.resume().then(flushBip).catch(() => {});
+      const b = AC.createBuffer(1, 1, 22050), s = AC.createBufferSource();
+      s.buffer = b; s.connect(AC.destination); s.start(0);
+    }
+  } catch (e) {}
+}
+function flushBip() { if (pendBip && AC && AC.state === 'running') { const p = pendBip; pendBip = 0; playBip(p); } }
+function playBip(n) {
+  try {
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime, d = n === 2 ? 1.2 : 0.5;
+    o.type = 'square'; o.frequency.value = n === 2 ? 440 : 880;
+    g.gain.setValueAtTime(SUARA_VOL, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + d);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+function bip(n) {
+  if (!SUARA) return;
+  if (!AC) audioInit();
+  if (!AC) return;
+  if (AC.state === 'running') return playBip(n);
+  pendBip = n; AC.resume().then(flushBip).catch(() => {});
+}
+['touchstart', 'touchend', 'pointerdown', 'click'].forEach(e => document.addEventListener(e, () => { if (AC && AC.state !== 'running') audioInit(); }, { passive: true }));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) audioInit(); });
+addEventListener('pageshow', audioInit);
+document.addEventListener('webkitfullscreenchange', audioInit);
+document.addEventListener('fullscreenchange', audioInit);
+function fs() { try { const e = document.documentElement; e.requestFullscreen && e.requestFullscreen().catch(() => {}); } catch (e) {} }
+
+/* ============================================================================
+   RUANG UJIAN
+   ============================================================================ */
+function run() {
+  setTimeout(hb, 500);
+  const initials = S.nm.split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+  app.innerHTML = `
+  <div class="top-wrap">
+    <div class="top">
+      <div class="who-box">
+        <div class="avatar">${esc(initials)}</div>
+        <div class="who-txt"><b id="who"></b><span>SAS B. Indonesia VIII · ${NO} Soal</span></div>
+      </div>
+      <div class="top-ctrl">
+        <button type="button" class="pill-btn" onclick="setFontScale(-0.07)" title="Perkecil Teks">A-</button>
+        <button type="button" class="pill-btn" onclick="setFontScale(0.07)" title="Perbesar Teks">A+</button>
+        <button type="button" class="pill-btn" onclick="toggleTheme()" title="Ganti Tema">☀/🌙</button>
+        <span id="vc">⚠ 0/${MAX}</span>
+        <span id="tm">⏱ ${DUR}:00</span>
+      </div>
+    </div>
+    <div class="pbar"><i id="pb" style="width:0%"></i></div>
+  </div>
+  <div class="exam-grid">
+    <div class="c" id="qa"></div>
+    <div class="c side-sticky">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <b style="font-size:15px">Navigasi Nomor Soal</b>
+        <span class="mu" id="cnt-ok" style="font-size:12.5px">0/${NO}</span>
+      </div>
+      <div class="nav" id="nv"></div>
+      <div class="legend">
+        <span><i class="dot"></i> Kosong</span>
+        <span><i class="dot ok"></i> Terjawab</span>
+        <span><i class="dot rg"></i> Ragu</span>
+        <span><i class="dot nw"></i> Aktif</span>
+      </div>
+      <button class="d" onclick="ask()" style="width:100%;margin-top:16px">Kumpulkan Ujian</button>
+    </div>
+  </div>`;
+  $('who').textContent = S.nm + ' · ' + S.kl;
+  draw(); tick();
+  clearInterval(timer);
+  timer = setInterval(tick, 1000);
+}
+
+function tick() {
+  const left = S.start + DUR * 60000 + (S.extra || 0) - Date.now();
+  if (left <= 0) return finish('Waktu habis');
+  const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
+  const tmEl = $('tm');
+  if (tmEl) { tmEl.textContent = '⏱ ' + m + ':' + String(s).padStart(2, '0'); tmEl.classList.toggle('warn', left <= 300000); }
+  const vcEl = $('vc');
+  if (vcEl) vcEl.textContent = '⚠ ' + S.viol.filter(v => !v.s).length + '/' + MAX;
+  if (!IS_MOBILE) {
+    if (!S.done && !devo && (outerWidth - innerWidth > 220 || outerHeight - innerHeight > 220)) { devo = true; v('Indikasi DevTools / layar terbagi'); }
+    else if (outerWidth - innerWidth <= 220 && outerHeight - innerHeight <= 220) devo = false;
+  }
+}
+
+const ok = i => {
+  const q = Q[i], a = S.ans[i];
+  if (q.y === 'pk') return Array.isArray(a) && a.length > 0;
+  if (q.y === 'mt') return a !== undefined && a !== null && a !== '';
+  return a !== undefined && a !== null;
+};
+
+function draw() {
+  const qi = S.order[S.i], q = Q[qi], a = S.ans[qi];
+  const isRagu = !!(S.ragu && S.ragu[qi]);
+  let h = `
+    <div class="qhead">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="tag">${esc(SEK[q.y].label)}</span>
+        <span class="tag">${MAXP[q.y]} poin</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="mu" style="font-weight:700">Soal ${S.i + 1} / ${Q.length}</span>
+        <button type="button" class="pill-btn" onclick="toggleRagu(${qi})" style="${isRagu ? 'background:var(--ac);color:#fff;border-color:var(--ac)' : ''}">${isRagu ? '★ Ditandai Ragu' : '☆ Ragu-ragu'}</button>
+      </div>
+    </div>
+    <div class="mu" style="font-size:12.5px;margin-bottom:8px">Nomor <b>${qi + 1}</b></div>
+    <div class="qbody" style="white-space:pre-line">${qh(q.t)}</div>`;
+
+  if (q.y === 'pg') {
+    h += `<div style="margin-top:14px">` + S.perm[qi].map(p =>
+      `<label class="o"><input type="radio" name="r" ${a === p ? 'checked' : ''} onchange="set(${qi},${p})"><span>${esc(q.o[p])}</span></label>`).join('') + `</div>`;
+  }
+  if (q.y === 'pk') {
+    h += `<div class="mu" style="margin-top:12px;font-weight:600">Pilih lebih dari satu jawaban yang benar:</div>` +
+      S.perm[qi].map(p =>
+        `<label class="o pk"><input type="checkbox" ${a && a.includes(p) ? 'checked' : ''} onchange="tog(${qi},${p})"><span>${esc(q.o[p])}</span></label>`).join('');
+  }
+  if (q.y === 'bs') {
+    h += `<div style="margin-top:14px">` + [[true, 'Benar (B)'], [false, 'Salah (S)']].map(([val, lbl]) =>
+      `<label class="o b"><input type="radio" name="r" ${a === val ? 'checked' : ''} onchange="set(${qi},${val})"><span>${lbl}</span></label>`).join('') + `</div>`;
+  }
+  if (q.y === 'mt') {
+    h += `<label class="fld" style="margin-top:14px">Jawaban (Kolom B)
+      <select onchange="set(${qi},this.value===''?'':+this.value)">
+        <option value="">— Pilih jawaban —</option>
+        ${q.o.map((x, i) => `<option value="${i}" ${a === i ? 'selected' : ''}>${L[i]}. ${esc(x)}</option>`).join('')}
+      </select></label>`;
+  }
+  h += `
+    <div class="row">
+      <button class="g" ${S.i ? '' : 'disabled'} onclick="go(-1)">← Sebelumnya</button>
+      ${S.i < Q.length - 1 ? `<button onclick="go(1)">Berikutnya →</button>` : `<button class="d" onclick="ask()">Selesai & Kumpulkan</button>`}
+    </div>`;
+  $('qa').innerHTML = h;
+  nav();
+}
+
+function nav() {
+  const answered = Q.filter((_, x) => ok(x)).length;
+  if ($('pb')) $('pb').style.width = Math.round(answered / Q.length * 100) + '%';
+  if ($('cnt-ok')) $('cnt-ok').textContent = `${answered}/${Q.length} terjawab`;
+  $('nv').innerHTML = S.order.map((qi, n) => {
+    const cls = (S.ragu && S.ragu[qi]) ? 'rg' : (ok(qi) ? 'a' : '');
+    return `<button class="${cls} ${n === S.i ? 'n' : ''}" onclick="S.i=${n};save();draw()">${n + 1}</button>`;
+  }).join('');
+}
+
+function set(qi, val) { S.ans[qi] = val; save(); nav(); }
+function tog(qi, p) { const a = S.ans[qi] || []; S.ans[qi] = a.includes(p) ? a.filter(x => x !== p) : a.concat(p); save(); nav(); }
+function toggleRagu(qi) { S.ragu = S.ragu || {}; S.ragu[qi] = !S.ragu[qi]; save(); draw(); }
+function go(d) { S.i += d; save(); draw(); scrollTo(0, 0); }
+
+function modal(h) {
+  let m = $('md');
+  if (!m) { m = document.createElement('div'); m.id = 'md'; m.className = 'm'; document.body.appendChild(m); }
+  m.innerHTML = '<div>' + h + '</div>';
+}
+function closeM() { const m = $('md'); m && m.remove(); }
+function ask() {
+  const n = Q.filter((_, i) => !ok(i)).length;
+  modal(`<h2 style="margin-top:0">Kumpulkan SAS?</h2>
+    <p>${n ? `Masih ada <b>${n}</b> soal belum terjawab.` : 'Semua soal sudah terjawab.'} Jawaban tidak dapat diubah setelah dikumpulkan.</p>
+    <div class="row"><button class="g" onclick="closeM()">Kembali</button><button class="d" onclick="finish('Dikumpulkan siswa')">Ya, Kumpulkan</button></div>`);
+}
+
+/* ============================================================================
+   DETEKSI KECURANGAN
+   ============================================================================ */
+function v(msg, soft) {
+  if (!S || S.done || !S.start || locked) return;
+  const now = Date.now();
+  if (now - last < 2000) return;
+  last = now;
+  S.viol.push({ t: new Date().toLocaleTimeString('id-ID'), m: msg, s: soft ? 1 : 0 });
+  save();
+  if (soft) return;
+  const c = S.viol.filter(x => !x.s).length;
+  bip(c >= MAX ? 2 : 1);
+  if (c >= MAX) return finish('Melebihi batas pelanggaran');
+  locked = true;
+  modal(`<h2 style="color:var(--er);margin-top:0">⚠ Pelanggaran Terdeteksi</h2>
+    <p>${esc(msg)}</p>
+    <p>Pelanggaran <b>${c} dari ${MAX}</b>. Pada pelanggaran ke-${MAX} ujian otomatis dikumpulkan dan dilaporkan.</p>
+    <button onclick="locked=false;closeM();audioInit();fs();last=Date.now()">Kembali ke Ujian</button>`);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) v('Berpindah tab / aplikasi'); });
+addEventListener('blur', () => setTimeout(() => { if (S && Date.now() - S.start > 3000 && !document.hasFocus() && !document.hidden) v('Jendela ujian kehilangan fokus'); }, 150));
+document.addEventListener('fullscreenchange', () => { if (S && !S.done && S.start && !document.fullscreenElement && document.documentElement.requestFullscreen) v('Keluar dari layar penuh'); });
+['copy', 'cut', 'paste', 'dragstart'].forEach(e => document.addEventListener(e, x => {
+  if (S && !S.done) { x.preventDefault(); v('Mencoba ' + (e === 'paste' ? 'menempel' : 'menyalin') + ' teks'); }
+}));
+document.addEventListener('contextmenu', x => { if (S && !S.done) { x.preventDefault(); v('Klik kanan', 1); } });
+document.addEventListener('keydown', e => {
+  if (!S || S.done) return;
+  const k = e.key.toLowerCase(), c = e.ctrlKey || e.metaKey;
+  if (k === 'f12' || (c && e.shiftKey && ['i', 'j', 'c'].includes(k)) || (c && ['u', 's', 'p', 'a', 'c', 'v', 'x', 'f'].includes(k)) || k === 'printscreen' || (e.altKey && k === 'tab')) {
+    e.preventDefault();
+    v('Pintasan terlarang: ' + (c ? 'Ctrl+' : '') + e.key, 1);
+    if (k === 'printscreen' || k === 'f12' || (c && e.shiftKey)) v('Mencoba tangkap layar / DevTools');
+  }
+});
+addEventListener('beforeunload', e => { if (S && S.start && !S.done) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ============================================================================
+   PENILAIAN (sesuai Pedoman Penskoran)
+   ============================================================================ */
+function pts(q, a) {
+  if (a === undefined || a === null || a === '') return 0;
+  if (q.y === 'pg' || q.y === 'mt' || q.y === 'bs') return a === q.a ? MAXP[q.y] : 0;
+  if (q.y === 'pk') {
+    if (!Array.isArray(a) || !a.length) return 0;
+    const k = q.a;
+    const err = k.filter(x => !a.includes(x)).length + a.filter(x => !k.includes(x)).length;
+    return err === 0 ? 6 : err === 1 ? 4 : err === 2 ? 2 : 0;
+  }
+  return 0;
+}
+
+function scoreLocal(ans) {
+  ans = ans || S.ans;
+  const bag = {};
+  Object.keys(SEK).forEach(k => bag[k] = { p: 0, max: SEK[k].max, n: 0, tot: 0 });
+  const rev = [];
+  let skor = 0;
+  Q.forEach((q, i) => {
+    const p = pts(q, ans[i]);
+    skor += p;
+    bag[q.y].p += p; bag[q.y].tot++;
+    if (p >= MAXP[q.y]) bag[q.y].n++;
+    rev.push({ s: p, m: MAXP[q.y], k: q.a, e: q.e || '' });
+  });
+  return { ok: true, skor, bag, rev };
+}
+
+function finish(why) {
+  if (S.done) return;
+  S.done = true; S.end = Date.now(); S.why = why;
+  if (!SHEET_URL) {
+    const loc = scoreLocal();
+    S.res = { skor: loc.skor, bag: loc.bag };
+    S.rev = cfgOf(getLocalCtl(), S.kl).review ? loc.rev : null;
+    S.sent = 1;
+    try {
+      const hist = JSON.parse(localStorage.getItem(KEY + '_hist') || '[]');
+      hist.unshift({ id: S.id, n: S.nm, k: S.kl, skor: loc.skor, bag: loc.bag, w: Math.max(1, Math.round((S.end - S.start) / 60000)), why, v: S.viol.filter(x => !x.s).length, t: new Date().toLocaleString('id-ID') });
+      localStorage.setItem(KEY + '_hist', JSON.stringify(hist.slice(0, 100)));
+    } catch (e) {}
+    syncLocalHb();
+  }
+  save();
+  setTimeout(hb, 300);
+  clearInterval(timer); closeM(); locked = false;
+  try { document.fullscreenElement && document.exitFullscreen(); } catch (e) {}
+  result();
+  if (SHEET_URL) kirim();
+}
+
+const GET = o => fetch(SHEET_URL + '?' + new URLSearchParams(o)).then(r => r.json());
+const POST = o => fetch(SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(r => r.json());
+const payload = () => ({ a: 'submit', id: S.id, sig: S.sig, n: S.nm, k: S.kl, t0: S.start, w: Math.round((S.end - S.start) / 60000), why: S.why, v: S.viol, A: Q.map((q, i) => S.ans[i] === undefined ? null : S.ans[i]) });
+const report = () => btoa(unescape(encodeURIComponent(JSON.stringify(payload()))));
+
+async function kirim() {
+  if (!SHEET_URL) return;
+  const say = t => { const e = $('st'); if (e) e.textContent = t; };
+  if (S.sent) return say('✓ Hasil sudah dikirim ke guru.');
+  say('Mengirim jawaban ke server…');
+  try {
+    const j = await POST(payload());
+    if (!j.ok) return say(j.err === 'sig' ? 'Sesi ujian tidak valid. Kirim kode laporan ke guru.' : 'Server menolak pengiriman. Tekan “Kirim ulang” atau kirim kode laporan ke guru.');
+    S.sent = 1; S.res = j; save(); result(); setTimeout(hb, 300);
+  } catch (e) {
+    say('Gagal mengirim. Periksa koneksi lalu tekan “Kirim ulang”, atau kirim kode laporan ke guru.');
+  }
+}
+
+function result() {
+  const r = S.res, c = S.viol.filter(x => !x.s).length, code = report();
+  const bag = r ? (r.bag || scoreLocal().bag) : null;
+  const bars = bag ? `
+    <div class="ind-bar-wrap">
+      ${Object.keys(SEK).map(k => {
+        const d = bag[k] || { p: 0, max: SEK[k].max };
+        const pct = d.max ? Math.round(d.p / d.max * 100) : 0;
+        return `<div class="ind-bar-row">
+          <div class="ind-bar-head"><span>${SEK[k].label}</span><span>${d.p}/${d.max} poin (${pct}%)</span></div>
+          <div class="ind-track"><div class="ind-fill" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('')}
+    </div>` : '';
+  const nilai = r
+    ? `<p class="mu" style="margin-bottom:4px">Skor SAS (maksimal 100):</p>
+       <div class="big">${r.skor}<span class="mu" style="font-size:20px">/100</span></div>
+       <p style="margin:8px 0 0">Pelanggaran berat: <b>${c}</b>, catatan ringan: ${S.viol.length - c}.</p>
+       ${bars}`
+    : '<p class="mu">Jawabanmu sedang dikirim dan dinilai oleh server…</p>';
+
+  app.innerHTML = `<div class="w">
+    <div class="c">
+      <span class="tag" style="margin-bottom:10px">SAS Selesai</span>
+      <h1>Laporan Hasil SAS</h1>
+      <div class="mu" style="margin-bottom:16px">${esc(S.nm)} · Kelas ${esc(S.kl)} · ${esc(S.why)}</div>
+      ${nilai}
+    </div>
+    <div class="c">
+      <h2>Status Pengiriman & Cadangan</h2>
+      <p id="st" class="mu">${S.sent ? (SHEET_URL ? '✓ Hasil sudah dikirim ke guru.' : '✓ Tersimpan dalam mode simulasi lokal.') : ''}</p>
+      ${SHEET_URL ? `<button class="g" onclick="kirim()" style="margin-bottom:12px">Kirim ulang</button>` : ''}
+      <h3 style="margin:10px 0 4px;font-size:15px">Kode Laporan (Cadangan)</h3>
+      <p class="mu" style="margin-top:0">Salin kode ini jika diminta guru untuk pengecekan manual melalui Mode Guru.</p>
+      <pre id="cd">${code}</pre>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button onclick="navigator.clipboard&&navigator.clipboard.writeText($('cd').textContent).then(()=>this.textContent='Tersalin ✓')">Salin kode</button>
+        <button class="g" onclick="try{localStorage.removeItem(KEY)}catch(e){}S=null;login()">Selesai & Keluar</button>
+      </div>
+    </div>
+    <div id="rv"></div>
+  </div>`;
+  showReview();
+}
+
+function showReview() {
+  const el = $('rv');
+  if (!el || !S || !S.done) return;
+  if (!S.rev) { el.innerHTML = '<div class="c mu">Koreksi & pembahasan akan dibuka oleh guru setelah seluruh siswa selesai.</div>'; return; }
+  const w = S.rev.map((r, i) => (+r.s || 0) >= MAXP[Q[i].y] ? 0 : i + 1).filter(Boolean);
+  el.innerHTML = `
+    <h2 style="margin:18px 0 10px">Koreksi & Pembahasan</h2>
+    <div class="c">${w.length ? `Nomor soal yang belum mendapat poin penuh: <b>No. ${w.join(', ')}</b> (${w.length} dari ${NO} soal).` : 'Luar biasa! Semua jawabanmu tepat.'}</div>
+    ${Q.map((_, i) => item(i)).join('')}`;
+}
+
+function tx(i, a) {
+  const q = Q[i];
+  if (a === undefined || a === null || a === '') return '(kosong)';
+  if (q.y === 'pg' || q.y === 'mt') return q.o[a] !== undefined ? L[a] + '. ' + q.o[a] : '(kosong)';
+  if (q.y === 'pk') return Array.isArray(a) && a.length ? a.slice().sort((x, y) => x - y).map(x => L[x] + '. ' + q.o[x]).join('; ') : '(kosong)';
+  return a ? 'Benar (B)' : 'Salah (S)';
+}
+
+function item(i) {
+  const q = Q[i], r = S.rev[i], mx = MAXP[q.y], p = +r.s || 0;
+  const st = p >= mx ? '<span style="color:var(--ok);font-weight:700">✓ Benar</span>'
+    : p > 0 ? '<span style="color:var(--wa);font-weight:700">◐ Sebagian</span>'
+    : '<span style="color:var(--er);font-weight:700">✗ Salah / kosong</span>';
+  return `<div class="c">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <div><b>No. ${i + 1}</b> · <span class="tag">${SEK[q.y].label}</span></div>
+      <div>${st} · <b>${p}/${mx}</b> poin</div>
+    </div>
+    <div class="mu" style="font-size:12.5px;margin-bottom:6px">${esc(q.sub)}</div>
+    <div style="white-space:pre-line">${qh(q.t)}</div>
+    <div class="mu" style="margin-top:10px">Jawabanmu: <b>${esc(tx(i, S.ans[i]))}</b></div>
+    <div class="mu">Kunci: <b style="color:var(--ok)">${esc(tx(i, r.k))}</b></div>
+    ${(r.e || q.e) ? `<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:13.5px"><b>Pembahasan:</b> ${esc(r.e || q.e)}</div>` : ''}
+  </div>`;
+}
+
+/* ============================================================================
+   MODE GURU
+   ============================================================================ */
+function teacher() {
+  app.innerHTML = `<div class="w"><div class="c" style="max-width:480px;margin:40px auto">
+    <span class="tag" style="margin-bottom:10px">Akses Pengawas</span>
+    <h1>Mode Guru</h1>
+    <p class="mu">${SHEET_URL ? 'Masukkan kata sandi guru pada Code.gs.' : 'Mode Lokal: kata sandi default <b>guru123</b>.'}</p>
+    <label class="fld">Kata sandi guru<input id="pw" type="password" autocomplete="off" placeholder="Masukkan kata sandi…"></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button onclick="cekGuru()">Masuk</button>
+      <button class="g" onclick="S?(S.done?result():run()):login()">Kembali</button>
+    </div>
+    <p id="er" style="color:var(--er);font-weight:600"></p>
+  </div></div>`;
+}
+
+function guruUI() {
+  clearInterval(lt);
+  app.innerHTML = `<div class="w"><div class="c">
+    <h1>Periksa Laporan</h1>
+    <p class="mu">Tempel kode laporan cadangan dari siswa untuk melihat rincian skor dan log pelanggaran.</p>
+    <textarea id="cd" rows="5" placeholder="Tempel kode laporan base64…"></textarea>
+    <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
+      <button onclick="decode()">Tampilkan Laporan</button>
+      <button class="g" onclick="panel()">Kembali ke panel</button>
+    </div>
+    <div id="rp" style="margin-top:14px"></div>
+  </div></div>`;
+}
+
+const rpErr = t => $('rp').innerHTML = `<p style="color:var(--er);font-weight:600">${t}</p>`;
+
+async function decode() {
+  let r;
+  try { r = JSON.parse(decodeURIComponent(escape(atob($('cd').value.trim())))); }
+  catch (e) { return rpErr('Kode laporan tidak valid.'); }
+
+  // Kode laporan memuat jawaban siswa → dinilai ulang di perangkat guru dengan kunci SAS ini
+  const ans = {};
+  (r.A || []).forEach((val, idx) => { if (val !== null && val !== undefined) ans[idx] = val; });
+  const loc = scoreLocal(ans);
+  const c = (r.v || []).filter(x => !x.s).length;
+  const st = c >= MAX ? ['Dicurigai berat', 'var(--er)'] : c > 0 ? ['Perlu ditinjau', 'var(--wa)'] : ['Aman', 'var(--ok)'];
+  const sl = loc.rev.map((x, i) => x.s >= x.m ? null : i + 1).filter(Boolean);
+  $('rp').innerHTML = `<hr style="border-color:var(--bd)"><h2>${esc(r.n)} · Kelas ${esc(r.k)}</h2>
+    <p>Skor: <b>${loc.skor}/100</b> · Durasi: ${r.w || 0} menit · ${esc(r.why)}<br>
+    Status: <b style="color:${st[1]}">${st[0]}</b> (${c} pelanggaran berat, ${(r.v || []).length - c} catatan ringan)</p>
+    <p>${Object.keys(SEK).map(k => `${SEK[k].label}: <b>${loc.bag[k].p}/${loc.bag[k].max}</b>`).join(' · ')}</p>
+    <p>Nomor tanpa poin penuh: <b>${sl.length ? sl.join(', ') : 'tidak ada'}</b></p>
+    <h3 style="margin-bottom:6px">Log Pelanggaran</h3>
+    ${(r.v || []).length ? r.v.map(x => `<div class="mu">${esc(x.t)} — ${esc(x.m)} ${x.s ? '(ringan)' : ''}</div>`).join('') : '<div class="mu">Tidak ada pelanggaran.</div>'}`;
+}
+
+// ===== KONTROL LOKAL & JARAK JAUH =====
+const CTL_KEY = KEY + '_ctl';
+function getLocalCtl() {
+  try { const raw = JSON.parse(localStorage.getItem(CTL_KEY)); if (raw && typeof raw === 'object') return raw; } catch (e) {}
+  return { cfg: {}, rows: [], cmds: [] };
+}
+function saveLocalCtl(c) { try { localStorage.setItem(CTL_KEY, JSON.stringify(c)); } catch (e) {} }
+const cfgOf = (c, k) => Object.assign({ open: true, review: !!TAMPIL_KUNCI }, (c.cfg || {})[k]);
+function syncLocalHb() {
+  if (SHEET_URL || !S || !S.start) return;
+  const ctlState = getLocalCtl();
+  const left = S.done ? 0 : Math.max(0, (S.start + DUR * 60000 + (S.extra || 0) - Date.now()) / 1000 | 0);
+  const row = { id: S.id, n: S.nm, k: S.kl, i: (S.i || 0) + 1, a: Q.filter((_, x) => ok(x)).length, v: S.viol.filter(x => !x.s).length, s: left, d: S.done ? 1 : 0, skor: S.res ? S.res.skor : null, t: Date.now() };
+  const idx = ctlState.rows.findIndex(r => r.id === S.id);
+  if (idx >= 0) ctlState.rows[idx] = row; else ctlState.rows.push(row);
+  saveLocalCtl(ctlState);
+
+  S.cmdSeen = S.cmdSeen || {};
+  (ctlState.cmds || []).filter(c => (c.id === 'all' || c.id === S.id || c.id === 'k:' + S.kl) && c.ts >= S.start && !S.cmdSeen[c.cid]).forEach(c => { S.cmdSeen[c.cid] = 1; save(); doCmd(c); });
+
+  if (S && S.done) {
+    const wantRev = !!cfgOf(ctlState, S.kl).review;
+    if (wantRev && !S.rev) { S.rev = scoreLocal().rev; save(); showReview(); }
+    else if (!wantRev && S.rev) { S.rev = null; save(); showReview(); }
+  }
+}
+
+async function hb() {
+  if (!S || !S.start) return;
+  if (!SHEET_URL) { syncLocalHb(); return; }
+  try {
+    const left = Math.max(0, (S.start + DUR * 60000 + (S.extra || 0) - Date.now()) / 1000 | 0);
+    const q = new URLSearchParams({ a: 'hb', id: S.id, g: S.sig, n: S.nm, k: S.kl, i: (S.i || 0) + 1, q: Q.filter((_, x) => ok(x)).length, v: S.viol.filter(x => !x.s).length, s: S.done ? 0 : left, d: S.done ? 1 : 0 });
+    const j = await (await fetch(SHEET_URL + '?' + q)).json();
+    (j.cmds || []).forEach(doCmd);
+    if (S.done && j.review !== undefined) { S.rev = j.review && j.rev ? j.rev : null; save(); showReview(); }
+  } catch (e) {}
+}
+function doCmd(c) {
+  if (!S) return;
+  if (c.op === 'add' && !S.done) { S.extra = (S.extra || 0) + (+c.val || 0) * 60000; save(); if ($('tm')) tick(); }
+  if (c.op === 'kumpul' && !S.done) finish('Dikumpulkan oleh guru');
+  if (c.op === 'msg') modal(`<h2>Pesan dari guru</h2><p style="white-space:pre-line">${esc(c.val)}</p><button onclick="closeM()">Oke</button>`);
+  if (c.op === 'reset') { clearInterval(timer); try { localStorage.removeItem(KEY); } catch (e) {} S = null; locked = false; closeM(); try { document.fullscreenElement && document.exitFullscreen(); } catch (e) {} login('Ujianmu direset oleh guru. Silakan masuk lagi.'); }
+}
+setInterval(hb, 25000);
+window.addEventListener('storage', e => {
+  if (e.key === CTL_KEY && S && S.start && !SHEET_URL) syncLocalHb();
+  if (e.key === CTL_KEY && $('lv') && !SHEET_URL) pull();
+});
+
+// ===== PANEL KONTROL GURU (per kelas) =====
+let GP = '', lt = null, TAB = 'all', DATA = { rows: [], cfg: {}, now: Date.now() };
+const ga = async o => (await fetch(SHEET_URL + '?' + new URLSearchParams({ ...o, pw: GP }))).json();
+const tgt = () => TAB === 'all' ? 'all' : 'k:' + TAB;
+const lbl = () => TAB === 'all' ? 'SEMUA kelas' : 'kelas ' + TAB;
+
+function panel() {
+  app.innerHTML = `<div class="w">
+    <div class="c">
+      <h1>Panel Kontrol</h1>
+      <div class="tabs" id="tabs"></div>
+      <div class="mu" id="cf">Memuat…</div>
+      <div class="ctl-grid">
+        <button onclick="ctl('open')">Buka ujian</button>
+        <button class="d" onclick="ctl('close')">Tutup ujian</button>
+        <button class="g" onclick="ctl('review_on')">Buka koreksi siswa</button>
+        <button class="g" onclick="ctl('review_off')">Tutup koreksi</button>
+        <button class="g" onclick="tc(tgt(),'msg')">Pesan ke semua</button>
+        <button class="g" onclick="tc(tgt(),'add')">+ Waktu semua</button>
+        <button class="g" onclick="tc(tgt(),'kumpul')">Kumpulkan semua</button>
+        <button class="g" onclick="wipe()">Hapus data sesi</button>
+        <button class="g" onclick="guruUI()">Periksa laporan</button>
+        <button class="g" onclick="clearInterval(lt);login()">Keluar</button>
+      </div>
+    </div>
+    <div class="c" id="lv"></div>
+  </div>`;
+  paintPanel(); pull(); clearInterval(lt); lt = setInterval(pull, 10000);
+}
+
+function setTab(k) { TAB = k; paintPanel(); }
+
+function paintPanel() {
+  if (!$('lv')) return;
+  const rows = DATA.rows || [], cfg = DATA.cfg || {};
+  const cnt = k => k === 'all' ? rows.length : rows.filter(r => r.k === k).length;
+  $('tabs').innerHTML = ['all'].concat(DAFTAR_KELAS).map(k =>
+    `<button type="button" class="tab ${k === TAB ? 'on' : ''}" onclick="setTab('${k}')">${k === 'all' ? 'Semua' : 'Kelas ' + k} (${cnt(k)})</button>`).join('');
+  const vis = TAB === 'all' ? rows : rows.filter(r => r.k === TAB);
+  let st;
+  if (TAB === 'all') {
+    const o = DAFTAR_KELAS.filter(k => (cfg[k] || {}).open !== false).length;
+    const rv = DAFTAR_KELAS.filter(k => (cfg[k] || {}).review).length;
+    st = `Semua kelas: ujian dibuka di <b>${o}</b> dari ${DAFTAR_KELAS.length} kelas · koreksi siswa dibuka di <b>${rv}</b> dari ${DAFTAR_KELAS.length} kelas`;
+  } else {
+    const c = Object.assign({ open: true, review: false }, cfg[TAB]);
+    st = `Kelas ${TAB}: ujian <b>${c.open ? 'DIBUKA' : 'DITUTUP'}</b> · koreksi siswa <b>${c.review ? 'DIBUKA' : 'DITUTUP'}</b>`;
+  }
+  $('cf').innerHTML = st + `<br>${vis.length} siswa tercatat · diperbarui tiap 10 detik` + (SHEET_URL ? '' : ' <span class="tag" style="margin-left:4px">Mode Lokal</span>');
+  $('lv').innerHTML = vis.length
+    ? vis.slice().sort((a, b) => b.v - a.v || String(a.n).localeCompare(String(b.n))).map(r => rowH(r, DATA.now)).join('')
+    : '<span class="mu">Belum ada siswa yang masuk.</span>';
+}
+
+async function ctl(op) {
+  if (!SHEET_URL) {
+    const c = getLocalCtl(); c.cfg = c.cfg || {};
+    if (op === 'wipe') {
+      if (TAB === 'all') { c.rows = []; c.cmds = []; }
+      else { c.rows = (c.rows || []).filter(r => r.k !== TAB); c.cmds = (c.cmds || []).filter(x => x.id !== 'k:' + TAB); }
+      try { const h = JSON.parse(localStorage.getItem(KEY + '_hist') || '[]'); localStorage.setItem(KEY + '_hist', JSON.stringify(TAB === 'all' ? [] : h.filter(x => x.k !== TAB))); } catch (e) {}
+    } else {
+      (TAB === 'all' ? DAFTAR_KELAS : [TAB]).forEach(k => {
+        const x = cfgOf(c, k);
+        if (op === 'open') x.open = true; else if (op === 'close') x.open = false;
+        else if (op === 'review_on') x.review = true; else if (op === 'review_off') x.review = false;
+        c.cfg[k] = x;
+      });
+    }
+    saveLocalCtl(c); pull(); return;
+  }
+  try { await ga({ a: 'ctl', op, k: TAB }); pull(); } catch (e) { alert('Gagal menghubungi server.'); }
+}
+
+function wipe() {
+  if (confirm('Hapus data sesi siswa di ' + lbl() + ' (daftar pantauan & kunci nama)? Baris hasil di Sheet tidak dihapus. Lakukan hanya sebelum ujian baru.')) ctl('wipe');
+}
+
+async function tc(id, op) {
+  let val = '';
+  const who = id === 'all' ? 'SEMUA siswa yang masih mengerjakan' : id.startsWith('k:') ? 'semua siswa kelas ' + id.slice(2) + ' yang masih mengerjakan' : 'siswa ini';
+  if (op === 'add') { val = prompt('Tambah berapa menit?', '5'); if (!val) return; }
+  if (op === 'msg') { val = prompt('Isi pesan untuk siswa:'); if (!val) return; }
+  if (op === 'kumpul' && !confirm('Paksa kumpulkan jawaban ' + who + '?')) return;
+  if (op === 'reset' && !confirm('Reset siswa ini? Jawaban di perangkatnya dihapus dan ia harus masuk lagi.')) return;
+  if (!SHEET_URL) {
+    const c = getLocalCtl();
+    c.cmds = c.cmds || [];
+    c.cmds.push({ cid: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), id, op, val, ts: Date.now() });
+    if (op === 'reset') c.rows = id === 'all' ? [] : (c.rows || []).filter(r => r.id !== id);
+    saveLocalCtl(c);
+    if (S && S.start) syncLocalHb();
+    pull(); return;
+  }
+  try { await ga({ a: 'cmd', id, op, val }); pull(); } catch (e) { alert('Gagal menghubungi server.'); }
+}
+
+function rowH(r, now) {
+  const ago = (now - r.t) / 1000 | 0;
+  const st = r.d ? 'Selesai' : ago > 90 ? 'Offline ' + ago + ' dtk' : 'Mengerjakan';
+  const col = r.d ? 'var(--ok)' : ago > 90 ? 'var(--wa)' : 'var(--pr)';
+  return `<div style="border-top:1px solid var(--bd);padding:14px 0">
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px">
+      <b>${esc(r.n)}</b> · ${esc(r.k)}
+      <span class="tag" style="background:${col};color:#fff">${st}</span>
+      ${r.skor != null ? `<span class="tag" style="background:var(--hl);color:var(--hl-tx)">skor ${r.skor}</span>` : ''}
+    </div>
+    <div class="mu" style="margin-top:4px">Soal ke-${r.i} · terjawab ${r.a}/${Q.length} · sisa ${Math.floor(r.s / 60)}:${String(r.s % 60).padStart(2, '0')} · <b style="color:${r.v ? 'var(--er)' : 'inherit'}">pelanggaran ${r.v}/${MAX}</b></div>
+    <div class="row" style="justify-content:flex-start;flex-wrap:wrap;margin-top:10px">
+      <button class="g sm" onclick="tc('${r.id}','add')">+ Waktu</button>
+      <button class="g sm" onclick="tc('${r.id}','msg')">Pesan</button>
+      <button class="g sm" onclick="tc('${r.id}','kumpul')">Kumpulkan</button>
+      <button class="g sm" onclick="tc('${r.id}','reset')">Reset</button>
+    </div>
+  </div>`;
+}
+
+async function pull() {
+  if (!$('lv')) return clearInterval(lt);
+  if (!SHEET_URL) {
+    const c = getLocalCtl(), cfg = {};
+    DAFTAR_KELAS.forEach(k => cfg[k] = cfgOf(c, k));
+    DATA = { rows: (c.rows || []).slice(), cfg, now: Date.now() };
+    return paintPanel();
+  }
+  try {
+    const j = await ga({ a: 'list' }); if (j.err) return;
+    DATA = { rows: j.rows || [], cfg: j.cfg || {}, now: j.now };
+    paintPanel();
+  } catch (e) { $('lv').innerHTML = '<span class="mu">Gagal memuat, mencoba lagi…</span>'; }
+}
+
+async function cekGuru() {
+  const pw = $('pw').value;
+  if (!SHEET_URL) {
+    if (pw !== 'guru123') return $('er').textContent = 'Kata sandi salah (default: guru123).';
+    GP = pw; return panel();
+  }
+  GP = pw;
+  try {
+    const j = await ga({ a: 'list' });
+    if (j.err) { GP = ''; return $('er').textContent = 'Kata sandi salah.'; }
+    panel();
+  } catch (e) { $('er').textContent = 'Tidak dapat terhubung ke server.'; }
+}
+
+/* ============================================================================
+   PARSER TABEL (|kolom|kolom|) DALAM TEKS SOAL
+   ============================================================================ */
+function qh(t) {
+  const Ls = t.split('\n'), o = [];
+  let i = 0;
+  while (i < Ls.length) {
+    if (Ls[i][0] === '|') {
+      const r = [];
+      while (i < Ls.length && Ls[i][0] === '|') r.push(Ls[i++].slice(1, -1).split('|'));
+      o.push('<table class="qt">' + r.map((c, k) => '<tr>' + c.map(x => k ? `<td>${esc(x.trim())}</td>` : `<th>${esc(x.trim())}</th>`).join('') + '</tr>').join('') + '</table>');
+    } else o.push(esc(Ls[i++]));
+  }
+  return o.join('\n').replace(/\n(<table)/g, '$1').replace(/(<\/table>)\n/g, '$1');
+}
+
+/* ============================================================================
+   INISIALISASI
+   ============================================================================ */
+if (S && S.done) {
+  result();
+  if (!S.sent && SHEET_URL) kirim();
+} else if (S && S.start) {
+  S.viol.push({ t: new Date().toLocaleTimeString('id-ID'), m: 'Halaman dimuat ulang / ditutup saat ujian', s: 0 });
+  save();
+  if (S.viol.filter(x => !x.s).length >= MAX) {
+    finish('Melebihi batas pelanggaran');
+  } else {
+    run();
+    locked = true;
+    modal(`<h2 style="color:var(--er);margin-top:0">⚠ Halaman Dimuat Ulang</h2>
+      <p>Tindakan ini dicatat sebagai pelanggaran (${S.viol.filter(x => !x.s).length}/${MAX}). Waktu ujian tetap berjalan.</p>
+      <button onclick="locked=false;closeM();audioInit();fs();last=Date.now()">Lanjutkan Ujian</button>`);
+  }
+} else {
+  login();
+}
+</script>
+</body>
+</html>
